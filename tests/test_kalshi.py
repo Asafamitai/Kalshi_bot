@@ -232,7 +232,7 @@ def test_pages_are_read_a_little_apart(monkeypatch):
                            FakeResponse(200, {"markets": [{"ticker": "B"}], "cursor": ""})])
     client = KalshiClient("https://example.test/trade-api/v2", session=session)
     assert [m["ticker"] for m in client.iter_open_markets()] == ["A", "B"]
-    assert waits == [0.5]
+    assert waits == [2.0]
 
 
 def test_open_market_pages_starts_from_a_cursor_and_hands_back_the_next():

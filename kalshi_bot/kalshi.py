@@ -21,9 +21,9 @@ _RETRY_STATUS = {429, 500, 502, 503, 504}
 # A full scan reads over a hundred pages, and a second bot may be scanning
 # too: Kalshi's rate limit answers 429 to a burst. Retries wait 1, 2, 4, ...
 # up to 30 seconds (about a minute and a half in all), or as long as its
-# Retry-After says, and pages are read a little apart.
+# Retry-After says, and pages are read 2 seconds apart to stay under it.
 _ATTEMPTS = 8
-_PAGE_PAUSE = 0.5
+_PAGE_PAUSE = 2.0
 
 
 def _retry_wait(resp, attempt: int) -> float:
